@@ -5,7 +5,9 @@ draft: true
 ---
 ### Intro
 
-The goal of **program synthesis** is to find a program that matches some specification. The process of finding such a program is called **synthesis**, and the program that finds such a program is called a **synthesizer**. The open question in program synthesis is how to synthesize programs efficiently, and flexibly. In this document we look into building the fundamentals of program synthesis from the ground up. 
+**Program synthesis** is the problem of automatically constructing a program from a description of what it should do. The process of finding such a program is called **synthesis**, and the program that finds it is called a **synthesizer**.
+
+This note builds up the fundamentals in order. First we define what programs are (syntax) and what they mean (semantics). Then we state the synthesis problem precisely, and look at the ways to describe what we want (specifications). Finally we solve the problem by searching through programs, and look at some simple optimizations that make this search feasible.
 
 ### Syntax and semantics
 
@@ -47,7 +49,7 @@ Such a sequence of derivation steps is called a **derivation**. A derivation is 
 The **language** of a grammar $G$ is the set of all strings of terminals that can be derived from the start symbol: $L(G) = \{ w \in \Sigma^* \mid S \Rightarrow^* w \}$. A language $L \subseteq \Sigma^*$ is a **context-free language** if $L = L(G)$ for some context-free grammar $G$.
 
 > [!note]
-> Other classes of grammars and languages exist, such as **regular languages** (described by regular expressions), **context-sensitive languages**, and **Turing-recognizable languages**. This document does not cover these languages, since program synthesis is mostly built on top of context-free grammars.
+> Other classes of grammars and languages exist, such as **regular languages** (described by regular expressions), **context-sensitive languages**, and **Turing-recognizable languages**. This note does not cover them.
 
 ### Parse Trees
 
@@ -137,7 +139,7 @@ Two grammars are **weakly equivalent** if they generate the same strings, $L(G_1
 
 So far, programs were strings. Strings need brackets and precedence rules to show their structure. A synthesizer builds programs itself and never has to read them from text, so it is simpler to represent programs directly as trees.
 
-Let $F$ be a finite set of **function symbols**, each with a fixed number of arguments called its **arity**. Symbols of arity $0$ are constants and variables (the difference between these two only becomes relevant only when we consider semantics). An **abstract syntax tree** (**AST**) over $F$ is a finite rooted tree with ordered children, in which every node is labelled with a symbol of $F$, and a node labelled with a symbol of arity $k$ has exactly $k$ children. Symbols of arity $0$ are therefore leaves. We write $f(t_1, \dots, t_k)$ for the AST with root $f$ and subtrees $t_1, \dots, t_k$.
+Let $F$ be a finite set of **function symbols**, each with a fixed number of arguments called its **arity**. Symbols of arity $0$ are constants and variables (the difference between these two only becomes relevant when we consider semantics). An **abstract syntax tree** (**AST**) over $F$ is a finite rooted tree with ordered children, in which every node is labelled with a symbol of $F$, and a node labelled with a symbol of arity $k$ has exactly $k$ children. Symbols of arity $0$ are therefore leaves. We write $f(t_1, \dots, t_k)$ for the AST with root $f$ and subtrees $t_1, \dots, t_k$.
 
 For example, take $F = \{x, 1, \text{add}, \text{mul}\}$, where $\text{add}$ and $\text{mul}$ have arity $2$. This is the AST $\text{add}(x, \text{mul}(1, x))$, which corresponds to the string $x + (1 \times x)$:
 
@@ -172,7 +174,7 @@ Where:
 - $(A \to f(A_1, \dots, A_k)) \in R$ says that the grammar has a rule that builds a term of type $A$ from the function symbol $f$ and $k$ arguments of types $A_1, \dots, A_k$.
 - $t_1 \in T_G(A_1) \land \dots \land t_k \in T_G(A_k)$ says that we already have a term of the required type for every argument.
 - $f(t_1, \dots, t_k) \in T_G(A)$ is the conclusion: the tree with root $f$ and subtrees $t_1, \dots, t_k$ is a term of type $A$.
-- We ask for the smallest sets (one set for each nonterminal) because the implication only says which trees must be included. Larger sets that also contain trees no rule can build may satisfy the implication aswell. In the smallest sets, a tree is included only if the rules require it.
+- We ask for the smallest sets (one set for each nonterminal) because the implication only says which trees must be included. Larger sets that also contain trees no rule can build may satisfy the implication as well. In the smallest sets, a tree is included only if the rules require it.
 
 For $k = 0$ the premise about subterms is empty, which gives the base case of this recursive definition. A **program** is a term $t \in T_G(S)$, and the **program space** is the whole set $T_G(S)$.
 
@@ -195,49 +197,13 @@ $$
 
 Here $\text{ite}$ stands for "if then else". The types rule out nonsense such as $\text{add}(\text{le}(x, y), 1)$.
 
-A set of ASTs is a **regular tree language** if it equals $T_G(S)$ for some regular tree grammar $G$. Every program space is therefore a regular tree language.
-
-Some rules of actual programming languages, such as "every variable is declared before it is used", cannot be expressed by a context-free grammar or a regular tree grammar. They are either checked afterwards, or encoded in the types when that is possible.
-
-### Counting programs
-
-The **size** $\lvert t \rvert$ of a program is its number of nodes:
-
-$$
-\lvert f(t_1, \dots, t_k) \rvert = 1 + \sum_{i=1}^{k} \lvert t_i \rvert
-$$
-
-Let $c_A(s)$ be the number of programs of type $A$ and size $s$. A program of size $s$ consists of a root rule, plus subprograms whose sizes add up to $s - 1$. For an unambiguous set of rules (no two rules produce the same tree):
-
-$$
-c_A(s) = \sum_{A \to f(A_1, \dots, A_k)} \ \sum_{s_1 + \dots + s_k = s - 1} \ \prod_{i=1}^{k} c_{A_i}(s_i)
-$$
-
-As an example we will derive the closed form of $c_{E}(s)$ for the small grammar $E \to x \mid 1 \mid \text{add}(E,E) \mid \text{mul}(E,E)$. We divide in three steps:
-1. Any tree with that grammar has a size $2m+1$ for some non-negative integer $m$, where the tree has $m$ binary nodes and $m+1$ leaves. 
-2. Next we determine the number of possible tree shapes. Let $C_m$ be the number of shapes with $m$ binary nodes. A single leaf is the only shape with $m = 0$. Otherwise the root is a binary node, and the other $m - 1$ binary nodes are split between its two subtrees. If the left subtree gets $k$ of them, the right subtree gets $m - 1 - k$. Summing over all $k$ gives:
-	$$
-	C_0 = 1, \qquad C_m = \sum_{k=0}^{m-1} C_k \, C_{m-1-k} \quad \text{for } m \geq 1
-	$$
-	These are the [[Combinatorics|combinatorial]] **Catalan numbers**, which are known to have the closed form:
-	$$
-	C_m = \frac{1}{m+1}\binom{2m}{m}
-	$$
-3. It remains to label a shape. Each of the $m$ binary nodes is either $\text{add}$ or $\text{mul}$, and each of the $m+1$ leaves is either $x$ or $1$. Therefore:
-	$$
-	c_E(2m+1) = C_m \cdot 2^m \cdot 2^{m+1} = \frac{2^{2m+1}}{m+1}\binom{2m}{m}
-	$$
-4. Since $C_m$ grows roughly like $4^m$, the count grows roughly like $16^m$
-
-This exponential growth is the central obstacle in program synthesis.
-
 ### Semantics
 
 So far $\text{add}(x, 1)$ is only a tree. **Semantics** assigns it a meaning, and thereby makes it possible to "run" it.
 
 - For every type $A$ we choose a set of **values** $D_A$. In the example, $D_E = \mathbb{Z}$ and $D_B = \{\top, \bot\}$.
 - An **input** $i$ from the input set $I$ assigns a value to every variable. In the example $I = \mathbb{Z}^2$ and $i = (i_x, i_y)$.
-- For every rule $A \to f(A_1, \dots, A_k)$ that is not a variable we choose an **interpretation**, that is, some function $f^{D}: D_{A_1} \times \dots \times D_{A_k} \to D_A$.
+- For every function symbol $f$ that is not a variable we choose an **interpretation**, that is, some function $f^{D}: D_{A_1} \times \dots \times D_{A_k} \to D_A$, where $A \to f(A_1, \dots, A_k)$ is the rule for $f$. (We assume each symbol appears in one rule, as in the running example.)
 
 The **evaluation** of a program $t \in T_G(A)$ is a function $[\![ t ]\!] : I \to D_A$, defined by structural induction:
 
@@ -256,7 +222,7 @@ $$
 
 The second line of the definition of evaluation has an important property called **compositionality**: the meaning of a program depends only on its root symbol and the meanings of its subprograms, not on how those subprograms are written (their syntax). Several optimizations below depend on exactly this.
 
-### Syntax is not semantics
+### Equivalence of programs
 
 The map $t \mapsto [\![ t ]\!]$ is far from injective. The programs $x$, $\text{add}(x, 0)$ and $\text{mul}(1, x)$ are three different trees denoting the same function. Two programs of the same type are **semantically equivalent**, written $t \equiv t'$, when:
 
@@ -266,11 +232,135 @@ $$
 
 This is an equivalence relation, so it partitions the program space into classes, one per expressible function. Synthesis searches among trees, but only cares about which class it ends up in.
 
-Whole grammars can be compared in the same way. Two grammars have the same **expressive power** if their programs denote the same set of functions. Even then they can differ enormously in how many programs they contain per function, and therefore in how hard they are to search. This makes the choice of grammar an important design decision.
-
 ### When evaluation is harder
 
 In our grammar every program terminates and returns a value. Two extensions break this:
 
 - **Errors**, such as division by zero. We can add an element "undefined" to every value set. Every interpretation must then say what it returns on undefined arguments, and $\text{ite}$ should ignore the branch that is not taken.
 - **Loops and recursion**. Evaluation may run forever, so $[\![ t ]\!]$ becomes a partial function (a function that may not be defined for every input).
+
+### The synthesis problem
+
+Informally, **program synthesis** is the problem of automatically constructing a program that satisfies a user's intent, expressed as a specification. Variants of the problem differ in two choices: how the intent is expressed, and which programs are allowed.
+
+We now know which programs exist and what they do. What remains is to say which ones we want.
+
+A **specification** $\varphi$ is a description of the acceptable behaviours. Mathematically it is simply a set of functions $\varphi \subseteq \{ g \mid g : I \to D_S \}$.
+
+The **program synthesis problem** is: given a programming language, that is a set of programs $P$ together with their semantics, and a specification $\varphi$, find a program $t$ such that
+
+$$
+t \in P \quad \text{and} \quad [\![ t ]\!] \in \varphi
+$$
+
+or report that none exists. The language says how a solution may be written, the specification says what it must do. In this note $P = T_G(S)$ for the running grammar, but the problem itself does not depend on how $P$ is described.
+
+- The **solution set** is $\text{Sol}(P, \varphi) = \{ t \in P \mid [\![ t ]\!] \in \varphi \}$.
+- A problem is **realizable** if the solution set is nonempty, and **unrealizable** otherwise. Note that unrealizability depends on both $P$ and $\varphi$.
+- **Optimal synthesis** additionally asks for a solution minimizing a cost function, most commonly the size $\lvert t \rvert$.
+
+It helps to compare synthesis with two neighbouring problems. **Evaluation** is given $t$ and $i$, and computes $[\![ t ]\!](i)$. **[[Formal Verification|Verification]]** is given $t$ and $\varphi$, and decides whether $[\![ t ]\!] \in \varphi$. Synthesis is given only $\varphi$, and has to produce $t$.
+
+### What can be solved at all
+
+A yes-or-no question is **decidable** if some algorithm always terminates and answers it correctly for every input (the formal definition uses Turing machines and is not covered here, see [undecidable problem](https://en.wikipedia.org/wiki/Undecidable_problem)). Suppose verification is decidable. Then we can list all programs from small to large and verify each one. If a solution exists, this finds a smallest one in finite time. If none exists and $P$ is infinite, it runs forever. So enumeration is a **semi-decision procedure** for realizability. For many languages and specifications, no algorithm can always answer "unrealizable" correctly.
+
+If verification is itself undecidable, even this fails. This is generally the case for programs with loops or recursion. It can happen even without them: with only integer constants, enough variables, addition and multiplication, the specification "the output is nonzero for every input" cannot be decided, because it would answer whether a polynomial has an integer root (Hilbert's tenth problem).
+
+### Specifications
+
+A specification is a set of functions, but in practice it has to be written down in a finite way. The two most common forms are a logical formula and a list of input-output examples.
+
+### Full formal specifications
+
+A **full formal specification** is a logical formula that states, for *every* input, which outputs are acceptable. It is usually given as a relation $\Phi(i, o)$, which induces:
+
+$$
+\varphi_\Phi = \{ g \mid \forall i \in I: \Phi(i, g(i)) \}
+$$
+
+For the maximum of two numbers:
+
+$$
+\Phi((x, y), o) \;:\equiv\; o \geq x \ \land\ o \geq y \ \land\ (o = x \lor o = y)
+$$
+
+- "Full" means the formula covers all inputs. It does not mean that only one function satisfies it. Drop the last clause above, and returning $x \cdot x + y \cdot y$ becomes acceptable. A specification that admits unintended functions is **underspecified**.
+- Not every specification has the form $\varphi_\Phi$. Commutativity, $\forall a, b: g(a, b) = g(b, a)$, relates the outputs on two different inputs.
+- Checking a candidate means proving $\forall i : \Phi(i, [\![ t ]\!](i))$. A verifier, often an SMT solver, does this by searching for a **counterexample**: an input $i$ with $\neg \Phi(i, [\![ t ]\!](i))$.
+- Writing such a formula can be as hard as writing the program. It is useful when stating *what* is much easier than stating *how*, as with sorting.
+
+### Input-output examples
+
+An **example-based specification** is a finite list $E = ((i_1, o_1), \dots, (i_n, o_n))$, which induces:
+
+$$
+\varphi_E = \{ g \mid \forall j \in \{1, \dots, n\}: g(i_j) = o_j \}
+$$
+
+Synthesis from such a specification is called **inductive program synthesis** or **programming by example** (**PBE**). The difference with a full specification is fundamental:
+
+| | Full formal specification | Input-output examples |
+| --- | --- | --- |
+| Constrains | every input | only the listed inputs |
+| Checking a candidate | a proof over all inputs | $n$ evaluations |
+| Effort to write | high | low |
+| A solution is | correct by definition | consistent with the examples, possibly wrong elsewhere |
+
+Both are instances of the same problem, since both are sets of functions. If the examples are taken from an intended function that satisfies $\Phi$, then that function lies in both $\varphi_\Phi$ and $\varphi_E$. But if $I$ is infinite, $\varphi_E$ contains infinitely many functions, most of which we do not want.
+
+### Generalization
+
+With examples there is an **intended function** $f^* : I \to D_S$ that is never written down. We observe $o_j = f^*(i_j)$ and hope to find $t$ with $[\![ t ]\!] = f^*$ on *all* of $I$. A solution that agrees with $f^*$ on the examples but not elsewhere has failed to **generalize**.
+
+Take $f^* = \max$ and the single example $((1, 2), 2)$. The program $y$ is consistent with it, and it is wrong for $(5, 3)$. Adding more examples does not remove the problem in principle. If $\text{ite}$ and an equality test are available, we can always write a lookup table:
+
+$$
+\text{if } i = i_1 \text{ then } o_1 \text{ else if } i = i_2 \text{ then } o_2 \text{ else} \dots \text{ else } 0
+$$
+
+This **overfits**: it satisfies every example and has learned nothing. The examples alone cannot prefer one consistent function over another. That preference has to come from somewhere else, and is called the **inductive bias**. It has two parts:
+
+- The **restriction bias**: only functions expressible in the language are considered.
+- The **preference bias**: among consistent programs, some are chosen first. Preferring the smallest program is a form of **Occam's razor**.
+
+### Why preferring small programs works
+
+[[Computational Learning Theory]] makes this precise. Assume inputs are drawn independently from a distribution $D$, and define the **error** of a program as $\text{err}_D(t) = \Pr_{i \sim D}\big[ [\![ t ]\!](i) \neq f^*(i) \big]$. Let $H$ be a finite set of programs. Then:
+
+$$
+\Pr\Big[ \exists t \in H \text{ consistent with all } n \text{ examples with } \text{err}_D(t) > \epsilon \Big] \leq \lvert H \rvert \, e^{-\epsilon n}
+$$
+
+*Proof.* Fix one $t \in H$ with $\text{err}_D(t) > \epsilon$. It agrees with $f^*$ on a single random input with probability less than $1 - \epsilon$. By independence, it agrees on all $n$ with probability less than $(1-\epsilon)^n$. Using $1 + x \leq e^x$ with $x = -\epsilon$, this is at most $e^{-\epsilon n}$. The union bound over at most $\lvert H \rvert$ such programs gives the result. $\square$
+
+We prefer $e^{-\epsilon n}$ because the exponent is linear in $n$, so taking logarithms gives a simple bound on the number of examples, as shown next.
+
+So with probability at least $1 - \delta$, *every* consistent program in $H$ has error at most $\epsilon$, provided that:
+
+$$
+n \geq \frac{1}{\epsilon} \Big( \ln \lvert H \rvert + \ln \frac{1}{\delta} \Big)
+$$
+
+Take $H$ to be all programs up to size $s$. Since $\lvert H \rvert$ grows exponentially in $s$, $\ln \lvert H \rvert$ grows linearly in $s$. Short programs need few examples before consistency becomes strong evidence, long programs need many. For example, the running grammar from [[#Programs as trees]] has about 44 million programs of type $E$ up to size 11. Only the logarithm, $\ln \lvert H \rvert \approx 17.6$, enters the bound, so $\epsilon = 0.01$ and $\delta = 0.05$ require $n \geq 2060$.
+
+Two warnings. The bound is a worst case, and in practice far fewer examples often suffice. It also assumes random examples, while a handful of examples picked by a person is not a random sample. It can be more informative than random (a person picks the edge cases) or less (a person picks similar easy cases).
+
+### Counterexample-guided synthesis 
+
+The two kinds of specification can be combined. **Counterexample-guided inductive synthesis** (**CEGIS**) solves a full specification $\Phi$ using only example-based synthesis and a verifier:
+
+1. Start with a small set of inputs $Q \subseteq I$.
+2. **Synthesize** a program $t$ that satisfies $\Phi$ on the inputs in $Q$. If none exists, the problem is unrealizable.
+3. **Verify** $t$ on all of $I$. If it passes, return $t$.
+4. Otherwise add the counterexample to $Q$ and go to step 2.
+
+Every counterexample eliminates the current candidate, and every other program that fails on that input. If $I$ is finite the loop must terminate, since no input is added twice. The hope is that it terminates after very few rounds, long before $Q$ is large.
+
+With the maximum function, a synthesizer that returns a smallest consistent program, the starting input $(0, 0)$, and a verifier that tries all inputs in $\{-5, \dots, 5\}^2$:
+
+| Round | Candidate | Counterexample |
+| --- | --- | --- |
+| 1 | $x$ | $(-5, -4)$ |
+| 2 | $y$ | $(-4, -5)$ |
+| 3 | $\text{ite}(\text{le}(x, y), y, x)$ | none |
