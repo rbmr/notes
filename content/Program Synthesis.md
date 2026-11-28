@@ -63,11 +63,12 @@ A string $w$ is **ambiguous** in $G$ if there are two different parse trees with
 
 For example, take the grammar $E \to E + E \mid E \times E \mid x \mid 1$ with start symbol $E$. It is ambiguous, because the string $x + 1 \times x$ has two different leftmost derivations:
 
-| Read as $x + (1 \times x)$ | Read as $(x + 1) \times x$ |
-| --- | --- |
-| $E$ | $E$ |
-| $\Rightarrow E + E$ | $\Rightarrow E \times E$ |
-| $\Rightarrow x + E$ | $\Rightarrow E + E \times E$ |
+
+| $x + (1 \times x)$           | $(x + 1) \times x$           |
+| ---------------------------- | ---------------------------- |
+| $E$                          | $E$                          |
+| $\Rightarrow E + E$          | $\Rightarrow E \times E$     |
+| $\Rightarrow x + E$          | $\Rightarrow E + E \times E$ |
 | $\Rightarrow x + E \times E$ | $\Rightarrow x + E \times E$ |
 | $\Rightarrow x + 1 \times E$ | $\Rightarrow x + 1 \times E$ |
 | $\Rightarrow x + 1 \times x$ | $\Rightarrow x + 1 \times x$ |
@@ -80,7 +81,7 @@ Maintainer note for the parse tree diagram below.
 Preferences:
 - A tree is most readable if edges exit the bottom of each node and enter the top of the next.
 - Every leaf has its own column on one bottom row, so the leaves read left to right as the string.
-- The two trees sit side by side, in the same order as the columns of the table above.
+- The two trees sit side by side, in the same order as the columns of the table above. Each table column and each tree carries the same name, the bracketed expression.
 - One exception is fine: Quartz (Mermaid) shows the outer edges of a root node leaving from its sides.
 
 Obsidian and Quartz render this with different layout engines (Pele and Mermaid), so check changes in both.
@@ -89,7 +90,8 @@ What we do to make it work:
 - A flowchart without subgraphs. In Obsidian, block-beta drew edges into the sides of nodes.
 - Longer arrows (--->, ---->) push all leaves down to the bottom row.
 - The odd order of node declarations and edges is deliberate. It was found by testing both engines, and reordering lines may shuffle the leaves.
-- The titles are borderless nodes linked to the roots with invisible edges (~~~).
+- The names are borderless nodes (t, u) declared first and linked to the roots with invisible edges (~~~). Their declaration is part of that order.
+- The second tree has dashed borders. Backgrounds and colours stay the default of each renderer, for consistency.
 %%
 
 ```mermaid
@@ -125,36 +127,19 @@ flowchart TD
     u ~~~ b["E"]
     style t fill:none,stroke:none
     style u fill:none,stroke:none
+    classDef dashed stroke-dasharray:6 4
+    class b,b1,b2,b3,b4,b5,b6,b7,b8,b9 dashed
 ```
 
-These two readings compute different things. So the string is not the right object to attach meaning to. The tree is.
+Two grammars are **weakly equivalent** if they generate the same strings, $L(G_1) = L(G_2)$. They are **strongly equivalent** if they also generate the same parse trees, where nonterminals (but not terminals) may be renamed one-to-one. Ambiguity can often be removed by switching to a weakly equivalent grammar. For instance, $E \to E + T \mid T$ with $T \to x \mid 1$ generates the same strings as $E \to E + E \mid x \mid 1$, but it is unambiguous: every sum associates to the left.
 
 ### Programs as trees
 
-Synthesis therefore works directly on trees, and skips strings, parentheses and operator precedence altogether.
+So far, programs were strings. Strings need brackets and precedence rules to show their structure. A synthesizer builds programs itself and never has to read them from text, so it is simpler to represent programs directly as trees.
 
-A **regular tree grammar** is a tuple $G = (N, F, R, S)$ where:
+Let $F$ be a finite set of **function symbols**, each with a fixed number of arguments called its **arity**. Symbols of arity $0$ are constants and variables (the difference between these two only becomes relevant only when we consider semantics). An **abstract syntax tree** (**AST**) over $F$ is a finite rooted tree with ordered children, in which every node is labelled with a symbol of $F$, and a node labelled with a symbol of arity $k$ has exactly $k$ children. Symbols of arity $0$ are therefore leaves. We write $f(t_1, \dots, t_k)$ for the AST with root $f$ and subtrees $t_1, \dots, t_k$.
 
-- $N$ is a finite set of nonterminals, which here act as **types**.
-- $F$ is a finite set of **function symbols**, each with a fixed number of arguments called its **arity**. Symbols of arity $0$ are constants and variables (the difference becomes relevant only when we consider semantics).
-- $R$ is a finite set of rules of the form $A \to f(A_1, \dots, A_k)$, with $A, A_1, \dots, A_k \in N$ and $f \in F$ of arity $k$.
-- $S \in N$ is the start symbol.
-
-The **terms** of type $A$, written $T_G(A)$, are the smallest sets such that:
-$$
-(A \to f(A_1, \dots, A_k)) \in R \ \land\ t_1 \in T_G(A_1) \land \dots \land t_k \in T_G(A_k) \implies f(t_1, \dots, t_k) \in T_G(A)
-$$
-Where:
-- $(A \to f(A_1, \dots, A_k)) \in R$ says that the grammar has a rule that builds a term of type $A$ from the function symbol $f$ and $k$ arguments of types $A_1, \dots, A_k$.
-- $t_1 \in T_G(A_1) \land \dots \land t_k \in T_G(A_k)$ says that we already have a term of the required type for every argument.
-- $f(t_1, \dots, t_k) \in T_G(A)$ is the conclusion: the tree with root $f$ and subtrees $t_1, \dots, t_k$ is a term of type $A$.
-- We ask for the smallest sets (one set for each nonterminal) because the implication only says which trees must be included. Larger sets that also contain trees no rule can build may satisfy the implication aswell. In the smallest sets, a tree is included only if the rules require it.
-
-For $k = 0$ the premise about subterms is empty, which gives the base case of this recursive definition. A **program** is a term $t \in T_G(S)$, and the **program space** is the whole set $T_G(S)$.
-
-A term can be drawn as a **program tree**, a finite rooted tree with ordered children. The tree of $f(t_1, \dots, t_k)$ has a root labelled $f$, and its $i$-th child is the root of the tree of $t_i$. A symbol of arity $0$ is therefore a single leaf. Unlike in a parse tree, the inner nodes are labelled with function symbols, and there are no nonterminals or brackets. Such a tree is also called an **abstract syntax tree** (**AST**).
-
-For example, this is the tree of $\text{add}(x, \text{mul}(1, x))$, the program that corresponds to the parse tree of $x + (1 \times x)$ shown earlier. It has 5 nodes, whereas the parse tree has 10.
+For example, take $F = \{x, 1, \text{add}, \text{mul}\}$, where $\text{add}$ and $\text{mul}$ have arity $2$. This is the AST $\text{add}(x, \text{mul}(1, x))$, which corresponds to the string $x + (1 \times x)$:
 
 %%
 Maintainer note for the program tree (AST) diagram below.
@@ -169,6 +154,27 @@ flowchart TD
     m --> o["1"]
     m --> r["x"]
 ```
+
+The tree contains no nonterminals, brackets or precedence rules. Its shape alone determines the structure.
+
+Function symbols alone allow too much. If $F$ also contains $\text{le}$ ("less than or equal"), then $\text{add}(\text{le}(x, 1), 1)$ is an AST too, even though it adds a truth value to a number. A **regular tree grammar** adds types, which say which symbol may appear where. Formally a regular tree grammar is defined as a tuple $G = (N, F, R, S)$ where:
+
+- $N$ is a finite set of nonterminals, which here act as **types**.
+- $F$ is a finite set of function symbols, as above.
+- $R$ is a finite set of rules of the form $A \to f(A_1, \dots, A_k)$, with $A, A_1, \dots, A_k \in N$ and $f \in F$ of arity $k$.
+- $S \in N$ is the start symbol.
+
+The **terms** of type $A$, written $T_G(A)$, are the smallest sets such that:
+$$
+(A \to f(A_1, \dots, A_k)) \in R \ \land\ t_1 \in T_G(A_1) \land \dots \land t_k \in T_G(A_k) \implies f(t_1, \dots, t_k) \in T_G(A)
+$$
+Where:
+- $(A \to f(A_1, \dots, A_k)) \in R$ says that the grammar has a rule that builds a term of type $A$ from the function symbol $f$ and $k$ arguments of types $A_1, \dots, A_k$.
+- $t_1 \in T_G(A_1) \land \dots \land t_k \in T_G(A_k)$ says that we already have a term of the required type for every argument.
+- $f(t_1, \dots, t_k) \in T_G(A)$ is the conclusion: the tree with root $f$ and subtrees $t_1, \dots, t_k$ is a term of type $A$.
+- We ask for the smallest sets (one set for each nonterminal) because the implication only says which trees must be included. Larger sets that also contain trees no rule can build may satisfy the implication aswell. In the smallest sets, a tree is included only if the rules require it.
+
+For $k = 0$ the premise about subterms is empty, which gives the base case of this recursive definition. A **program** is a term $t \in T_G(S)$, and the **program space** is the whole set $T_G(S)$.
 
 We can also construct these smallest sets in rounds, starting from nothing:
 
@@ -187,5 +193,40 @@ B &\to \text{le}(E, E)
 \end{aligned}
 $$
 
-Here $\text{ite}$ stands for "if then else" and $\text{le}$ for "less than or equal". The types rule out nonsense such as $\text{add}(\text{le}(x, y), 1)$.
+Here $\text{ite}$ stands for "if then else". The types rule out nonsense such as $\text{add}(\text{le}(x, y), 1)$.
 
+A set of ASTs is a **regular tree language** if it equals $T_G(S)$ for some regular tree grammar $G$. Every program space is therefore a regular tree language.
+
+Some rules of actual programming languages, such as "every variable is declared before it is used", cannot be expressed by a context-free grammar or a regular tree grammar. They are either checked afterwards, or encoded in the types when that is possible.
+
+### Counting programs
+
+The **size** $\lvert t \rvert$ of a program is its number of nodes:
+
+$$
+\lvert f(t_1, \dots, t_k) \rvert = 1 + \sum_{i=1}^{k} \lvert t_i \rvert
+$$
+
+Let $c_A(s)$ be the number of programs of type $A$ and size $s$. A program of size $s$ consists of a root rule, plus subprograms whose sizes add up to $s - 1$. For an unambiguous set of rules (no two rules produce the same tree):
+
+$$
+c_A(s) = \sum_{A \to f(A_1, \dots, A_k)} \ \sum_{s_1 + \dots + s_k = s - 1} \ \prod_{i=1}^{k} c_{A_i}(s_i)
+$$
+
+As an example we will derive the closed form of $c_{E}(s)$ for the small grammar $E \to x \mid 1 \mid \text{add}(E,E) \mid \text{mul}(E,E)$. We divide in three steps:
+1. Any tree with that grammar has a size $2m+1$ for some non-negative integer $m$, where the tree has $m$ binary nodes and $m+1$ leaves. 
+2. Next we determine the number of possible tree shapes. Let $C_m$ be the number of shapes with $m$ binary nodes. A single leaf is the only shape with $m = 0$. Otherwise the root is a binary node, and the other $m - 1$ binary nodes are split between its two subtrees. If the left subtree gets $k$ of them, the right subtree gets $m - 1 - k$. Summing over all $k$ gives:
+	$$
+	C_0 = 1, \qquad C_m = \sum_{k=0}^{m-1} C_k \, C_{m-1-k} \quad \text{for } m \geq 1
+	$$
+	These are the [[Combinatorics|combinatorial]] **Catalan numbers**, which are known to have the closed form:
+	$$
+	C_m = \frac{1}{m+1}\binom{2m}{m}
+	$$
+3. It remains to label a shape. Each of the $m$ binary nodes is either $\text{add}$ or $\text{mul}$, and each of the $m+1$ leaves is either $x$ or $1$. Therefore:
+	$$
+	c_E(2m+1) = C_m \cdot 2^m \cdot 2^{m+1} = \frac{2^{2m+1}}{m+1}\binom{2m}{m}
+	$$
+4. Since $C_m$ grows roughly like $4^m$, the count grows roughly like $16^m$
+
+This exponential growth is the central obstacle in program synthesis.
