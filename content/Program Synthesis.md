@@ -230,3 +230,47 @@ As an example we will derive the closed form of $c_{E}(s)$ for the small grammar
 4. Since $C_m$ grows roughly like $4^m$, the count grows roughly like $16^m$
 
 This exponential growth is the central obstacle in program synthesis.
+
+### Semantics
+
+So far $\text{add}(x, 1)$ is only a tree. **Semantics** assigns it a meaning, and thereby makes it possible to "run" it.
+
+- For every type $A$ we choose a set of **values** $D_A$. In the example, $D_E = \mathbb{Z}$ and $D_B = \{\top, \bot\}$.
+- An **input** $i$ from the input set $I$ assigns a value to every variable. In the example $I = \mathbb{Z}^2$ and $i = (i_x, i_y)$.
+- For every rule $A \to f(A_1, \dots, A_k)$ that is not a variable we choose an **interpretation**, that is, some function $f^{D}: D_{A_1} \times \dots \times D_{A_k} \to D_A$.
+
+The **evaluation** of a program $t \in T_G(A)$ is a function $[\![ t ]\!] : I \to D_A$, defined by structural induction:
+
+$$
+\begin{aligned}
+[\![ x ]\!](i) &= i_x \quad \text{for a variable } x \\
+[\![ f(t_1, \dots, t_k) ]\!](i) &= f^{D}\big( [\![ t_1 ]\!](i), \dots, [\![ t_k ]\!](i) \big)
+\end{aligned}
+$$
+
+For instance, with $i = (3, 5)$:
+
+$$
+[\![ \text{ite}(\text{le}(x, y), y, x) ]\!](i) = \text{ite}^D(3 \leq 5,\ 5,\ 3) = 5
+$$
+
+The second line of the definition of evaluation has an important property called **compositionality**: the meaning of a program depends only on its root symbol and the meanings of its subprograms, not on how those subprograms are written (their syntax). Several optimizations below depend on exactly this.
+
+### Syntax is not semantics
+
+The map $t \mapsto [\![ t ]\!]$ is far from injective. The programs $x$, $\text{add}(x, 0)$ and $\text{mul}(1, x)$ are three different trees denoting the same function. Two programs of the same type are **semantically equivalent**, written $t \equiv t'$, when:
+
+$$
+\forall i \in I: \ [\![ t ]\!](i) = [\![ t' ]\!](i)
+$$
+
+This is an equivalence relation, so it partitions the program space into classes, one per expressible function. Synthesis searches among trees, but only cares about which class it ends up in.
+
+Whole grammars can be compared in the same way. Two grammars have the same **expressive power** if their programs denote the same set of functions. Even then they can differ enormously in how many programs they contain per function, and therefore in how hard they are to search. This makes the choice of grammar an important design decision.
+
+### When evaluation is harder
+
+In our grammar every program terminates and returns a value. Two extensions break this:
+
+- **Errors**, such as division by zero. We can add an element "undefined" to every value set. Every interpretation must then say what it returns on undefined arguments, and $\text{ite}$ should ignore the branch that is not taken.
+- **Loops and recursion**. Evaluation may run forever, so $[\![ t ]\!]$ becomes a partial function (a function that may not be defined for every input).
