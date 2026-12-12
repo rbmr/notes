@@ -1,7 +1,11 @@
 ---
 tags:
   - projects
+cssclasses:
+  - essay
 ---
+
+<p class="essay-byline">Robert Mertens, October 2026</p>
 
 I'd been noticing two things about LLMs for a while, and only recently started to see how they connect.
 
