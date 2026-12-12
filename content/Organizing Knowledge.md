@@ -5,7 +5,7 @@ cssclasses:
   - essay
 ---
 
-<p class="essay-byline">Robert Mertens, July 2026</p>
+<p class="essay-byline">Robert Mertens, February 2026</p>
 
 Why is organizing knowledge so difficult?
 
