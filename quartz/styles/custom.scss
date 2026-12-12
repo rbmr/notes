@@ -256,7 +256,10 @@ article {
 //
 // A page becomes an essay by adding `cssclasses: [essay]` to its frontmatter
 // (Obsidian applies the same class in the editor). Quartz puts the class on
-// the <article>, so everything below is keyed on `body:has(article.essay)`.
+// the <article>, so the page layout is keyed on `body:has(.center > article.essay)`.
+// The `.center >` matters: popovers copy a hovered essay's <article> into
+// the body, and a plain `body:has(article.essay)` would then restyle the
+// page you are hovering from.
 // Essays get one calm reading column: no explorer, graph, backlinks,
 // breadcrumbs or tag list, a serif body and a byline under the title.
 // Write the byline as the first line of the essay:
@@ -274,7 +277,7 @@ $essay-serif:
   serif;
 $essay-measure: 40rem;
 
-body:has(article.essay) {
+body:has(.center > article.essay) {
   // Hide the note-garden chrome, keep page title, search and theme toggle.
   .left.sidebar .explorer,
   .right.sidebar .graph,
