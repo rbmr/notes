@@ -1,7 +1,8 @@
 name: Deploy Quartz site to Cloudflare Pages
 
-# main -> v2 site (Cloudflare Pages project "notes-v2", temporarily on notes-v2.mertensrh.com)
-# v1   -> v1 site (Cloudflare Pages project "notes", the original, on notes.mertensrh.com)
+# main -> v2 site (Cloudflare Pages project "notes-v2", now served on notes.mertensrh.com
+#         and still on notes-v2.mertensrh.com. baseUrl in quartz.config.yaml is notes.mertensrh.com)
+# v1   -> v1 site (Cloudflare Pages project "notes", the original, previously on notes.mertensrh.com)
 # Both branches share this exact workflow; only the target project differs (see
 # "Select Cloudflare Pages project" below). When v1/v2 are swapped, only the
 # Cloudflare custom domain assignments change, not this file.

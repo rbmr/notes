@@ -7,7 +7,7 @@ configuration:
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: notes-v2.mertensrh.com
+  baseUrl: notes.mertensrh.com
   ignorePatterns:
     - private
     - templates
