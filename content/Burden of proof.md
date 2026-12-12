@@ -1,4 +1,5 @@
 ---
+description: LLMs get remarkably effective once the burden of proof is on their side, and that turns out to be a good answer to the flood of convincing output they produce.
 tags:
   - projects
 cssclasses:

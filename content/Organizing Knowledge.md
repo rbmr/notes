@@ -1,4 +1,5 @@
 ---
+description: Why is organizing knowledge so difficult? Knowledge itself is associative, but we consume it linearly.
 tags:
   - projects
 cssclasses:

@@ -1,4 +1,5 @@
 ---
+description: Testing only makes sense if the tests are easier to understand than the algorithm itself. Formal verification is the holy grail of testing.
 tags:
   - projects
 cssclasses:
