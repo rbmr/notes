@@ -250,3 +250,114 @@ article {
     transform: translateY(0);
   }
 }
+
+// ============================================================================
+// Essay layout
+//
+// A page becomes an essay by adding `cssclasses: [essay]` to its frontmatter
+// (Obsidian applies the same class in the editor). Quartz puts the class on
+// the <article>, so everything below is keyed on `body:has(article.essay)`.
+// Essays get one calm reading column: no explorer, graph, backlinks,
+// breadcrumbs or tag list, a serif body and a byline under the title.
+// Write the byline as the first line of the essay:
+//   <p class="essay-byline">Robert Mertens, December 2026</p>
+// ============================================================================
+
+$essay-serif:
+  "Source Serif 4",
+  "Source Serif Pro",
+  Charter,
+  "Bitstream Charter",
+  "Iowan Old Style",
+  Georgia,
+  "Noto Serif",
+  serif;
+$essay-measure: 40rem;
+
+body:has(article.essay) {
+  // Hide the note-garden chrome, keep page title, search and theme toggle.
+  .left.sidebar .explorer,
+  .right.sidebar .graph,
+  .right.sidebar .backlinks,
+  .page-header .breadcrumb-container,
+  .page-header .tags,
+  .center > hr,
+  .page-footer {
+    display: none;
+  }
+
+  .page > #quartz-body .center {
+    max-width: $essay-measure;
+    width: 100%;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .page-header h1.article-title {
+    font-size: 2.6rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 3rem 0 0.4rem;
+  }
+}
+
+article.essay {
+  font-family: $essay-serif;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  hyphens: auto;
+
+  p,
+  li {
+    font-family: inherit;
+  }
+
+  p,
+  li {
+    line-height: 1.7;
+  }
+
+  // Only top-level paragraphs: these rules sit outside Quartz's style layer,
+  // so applied to every <p> they would override the zero margins that
+  // callout titles and collapsed callouts rely on.
+  .markdown-rendered > p {
+    margin: 1.1rem 0;
+  }
+
+  .callout:not(.is-collapsed) .callout-content > p {
+    margin: 0.8rem 0;
+  }
+
+  // Quartz's semibold links are too heavy in a serif body: use regular
+  // weight with a quiet underline instead.
+  a {
+    font-weight: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 0.18em;
+    background-image: none;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  h3 {
+    font-size: 1.35rem;
+    margin-top: 2.6rem;
+  }
+
+  .essay-byline {
+    font-family: var(--bodyFont);
+    font-size: 0.95rem;
+    color: var(--darkgray);
+    margin: 0 0 2.4rem;
+    hyphens: none;
+  }
+
+  pre,
+  code {
+    hyphens: none;
+  }
+}
