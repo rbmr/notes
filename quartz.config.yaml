@@ -55,6 +55,13 @@ plugins:
         - git
         - filesystem
     order: 10
+  # Created/updated dates from git commits, see local-plugins/note-dates.
+  - source: ./local-plugins/note-dates
+    enabled: true
+    order: 10
+    layout:
+      position: beforeBody
+      priority: 12
   - source: "@quartz-community/syntax-highlighting"
     enabled: true
     options:

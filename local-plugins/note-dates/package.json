@@ -1,0 +1,30 @@
+{
+  "name": "note-dates",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./components": "./components.js"
+  },
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "note-dates",
+    "displayName": "Note Dates",
+    "category": [
+      "transformer",
+      "component"
+    ],
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "defaultOrder": 10,
+    "components": {
+      "NoteDates": {
+        "displayName": "Note Dates",
+        "defaultPosition": "beforeBody",
+        "defaultPriority": 12
+      }
+    }
+  }
+}

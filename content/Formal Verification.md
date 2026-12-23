@@ -6,8 +6,6 @@ cssclasses:
   - essay
 ---
 
-<p class="essay-byline">Robert Mertens, November 2026</p>
-
 Most fundamentally, algorithms are a series of instructions used to perform some deterministic calculation. The goal of testing algorithms is to verify their behavior. Crucially, testing only makes sense if the tests are easier to understand than the algorithm itself. You want some kind of asymmetry. The tests should validate *what* the algorithm does, but *how* it does it is up to the algorithm, and the latter may be significantly more complex than the former.
 
 ### Testing by Example

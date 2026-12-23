@@ -261,9 +261,7 @@ article {
 // the body, and a plain `body:has(article.essay)` would then restyle the
 // page you are hovering from.
 // Essays get one calm reading column: no explorer, graph, backlinks,
-// breadcrumbs or tag list, a serif body and a byline under the title.
-// Write the byline as the first line of the essay:
-//   <p class="essay-byline">Robert Mertens, December 2026</p>
+// breadcrumbs or tag list, and a serif body.
 // ============================================================================
 
 $essay-serif:
@@ -295,6 +293,10 @@ body:has(.center > article.essay) {
     min-width: 0;
     margin-left: auto;
     margin-right: auto;
+  }
+
+  .page-header .note-dates {
+    margin-bottom: 1.4rem;
   }
 
   .page-header h1.article-title {
@@ -349,14 +351,6 @@ article.essay {
   h3 {
     font-size: 1.35rem;
     margin-top: 2.6rem;
-  }
-
-  .essay-byline {
-    font-family: var(--bodyFont);
-    font-size: 0.95rem;
-    color: var(--darkgray);
-    margin: 0 0 2.4rem;
-    hyphens: none;
   }
 
   pre,

@@ -6,8 +6,6 @@ cssclasses:
   - essay
 ---
 
-<p class="essay-byline">Robert Mertens, October 2026</p>
-
 I'd been noticing two things about LLMs for a while, and only recently started to see how they connect.
 
 The first is that LLMs get remarkably effective once you pair them with some rigid form of verification, or more generally, once the burden of proof is on their side. That can mean running the code they wrote to see whether it does what it should and passes the tests. It can also mean asking for a Lean proof, or some other certificate that's (relatively) easy to check.

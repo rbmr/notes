@@ -1,0 +1,354 @@
+{
+  "content/Computer Science/A Meta Perspective.md": {
+    "created": "2026-02-12T21:24:04+01:00",
+    "updated": "2026-03-11T13:58:44+01:00"
+  },
+  "content/Computer Science/APIs.md": {
+    "created": "2026-03-31T13:02:04+02:00",
+    "updated": "2026-03-31T13:02:04+02:00"
+  },
+  "content/Computer Science/Cloud Services.md": {
+    "created": "2026-03-11T14:04:22+01:00",
+    "updated": "2026-03-11T14:04:22+01:00"
+  },
+  "content/Computer Science/Complexity Theory.md": {
+    "created": "2026-03-18T19:01:31+01:00",
+    "updated": "2026-04-11T18:07:41+02:00"
+  },
+  "content/Computer Science/Computer Networks.md": {
+    "created": "2026-03-11T14:04:22+01:00",
+    "updated": "2026-03-11T14:04:22+01:00"
+  },
+  "content/Computer Science/Concurrency and Parallelism.md": {
+    "created": "2026-04-09T10:41:04+02:00",
+    "updated": "2026-04-09T10:41:04+02:00"
+  },
+  "content/Computer Science/Cyber Security.md": {
+    "created": "2026-01-24T16:58:30+01:00",
+    "updated": "2026-03-31T13:02:04+02:00"
+  },
+  "content/Computer Science/Data Management.md": {
+    "created": "2026-03-08T12:47:15+01:00",
+    "updated": "2026-03-08T12:47:15+01:00"
+  },
+  "content/Computer Science/Data Structures.md": {
+    "created": "2026-01-24T16:58:30+01:00",
+    "updated": "2026-04-15T19:00:54+02:00"
+  },
+  "content/Computer Science/Dates and Times.md": {
+    "created": "2025-12-30T00:04:03+01:00",
+    "updated": "2026-03-11T13:58:44+01:00"
+  },
+  "content/Computer Science/Recursion.md": {
+    "created": "2026-04-09T23:08:25+02:00",
+    "updated": "2026-04-11T11:04:05+02:00"
+  },
+  "content/Computer Science/Testing.md": {
+    "created": "2026-03-31T13:02:04+02:00",
+    "updated": "2026-03-31T13:02:04+02:00"
+  },
+  "content/Guide to structure.md": {
+    "created": "2025-11-13T12:01:29+01:00",
+    "updated": "2026-01-29T12:01:01+01:00"
+  },
+  "content/Machine Learning/Activation Functions.md": {
+    "created": "2026-01-28T15:31:54+01:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/AutoML.md": {
+    "created": "2026-04-16T16:00:40+02:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/Causal Inference.md": {
+    "created": "2026-04-16T18:25:56+02:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/Classification Performance.md": {
+    "created": "2026-01-20T18:46:38+01:00",
+    "updated": "2026-07-01T14:40:38+02:00"
+  },
+  "content/Machine Learning/Computational Learning Theory.md": {
+    "created": "2026-01-28T20:21:58+01:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/Curse of Dimensionality.md": {
+    "created": "2026-01-29T12:01:01+01:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/Distance.md": {
+    "created": "2026-01-28T22:19:29+01:00",
+    "updated": "2026-06-25T10:14:11+02:00"
+  },
+  "content/Machine Learning/Exploration vs Exploitation.md": {
+    "created": "2025-11-04T21:21:49+01:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/Fairness.md": {
+    "created": "2026-01-28T20:16:43+01:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/Game Theory.md": {
+    "created": "2026-01-24T16:58:30+01:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/Kernel Trick.md": {
+    "created": "2026-01-29T12:01:01+01:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/Markov Decision Processes.md": {
+    "created": "2025-11-04T21:21:49+01:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/Maximum Likelihood.md": {
+    "created": "2026-01-28T14:00:50+01:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/Model Evaluation.md": {
+    "created": "2026-04-15T20:14:38+02:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/Neural Networks.md": {
+    "created": "2025-11-05T23:33:06+01:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/Supervised Learning.md": {
+    "created": "2026-01-27T14:01:39+01:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/Unsupervised Learning.md": {
+    "created": "2026-01-27T14:01:39+01:00",
+    "updated": "2026-06-25T10:09:45+02:00"
+  },
+  "content/Machine Learning/index.md": {
+    "created": "2026-01-21T17:37:31+01:00",
+    "updated": "2026-06-30T20:58:28+02:00"
+  },
+  "content/Mathematics/Asymptotic Bounds.md": {
+    "created": "2026-03-17T18:21:31+01:00",
+    "updated": "2026-04-11T21:01:47+02:00"
+  },
+  "content/Mathematics/Calculus/1. Univariate Calculus.md": {
+    "created": "2026-03-14T20:11:04+01:00",
+    "updated": "2026-04-05T00:56:15+02:00"
+  },
+  "content/Mathematics/Calculus/2. Common (Anti)Derivatives.md": {
+    "created": "2026-03-14T20:11:04+01:00",
+    "updated": "2026-04-07T12:58:35+02:00"
+  },
+  "content/Mathematics/Calculus/3. Series.md": {
+    "created": "2026-03-14T20:11:04+01:00",
+    "updated": "2026-03-15T02:06:14+01:00"
+  },
+  "content/Mathematics/Calculus/4. Multivariate Calculus.md": {
+    "created": "2026-03-14T20:11:04+01:00",
+    "updated": "2026-03-14T20:11:04+01:00"
+  },
+  "content/Mathematics/Econometrics/Linear Regression.md": {
+    "created": "2026-04-18T19:43:03+02:00",
+    "updated": "2026-07-04T13:22:11+02:00"
+  },
+  "content/Mathematics/Econometrics/econometrics cheatsheet.md": {
+    "created": "2026-04-23T20:23:39+02:00",
+    "updated": "2026-04-24T11:57:36+02:00"
+  },
+  "content/Mathematics/Fundamentals of Mathematics.md": {
+    "created": "2026-02-18T18:01:13+01:00",
+    "updated": "2026-03-14T20:11:04+01:00"
+  },
+  "content/Mathematics/Graph Theory/1. Fundamentals.md": {
+    "created": "2026-04-09T11:46:13+02:00",
+    "updated": "2026-04-11T18:07:41+02:00"
+  },
+  "content/Mathematics/Graph Theory/2. Search.md": {
+    "created": "2026-04-09T11:46:13+02:00",
+    "updated": "2026-06-30T17:44:59+02:00"
+  },
+  "content/Mathematics/Graph Theory/3. Optimization.md": {
+    "created": "2026-04-09T11:46:13+02:00",
+    "updated": "2026-04-18T21:09:33+02:00"
+  },
+  "content/Mathematics/Graph Theory/index.md": {
+    "created": "2026-04-10T16:28:20+02:00",
+    "updated": "2026-04-10T16:28:20+02:00"
+  },
+  "content/Mathematics/Linear Algebra/1. Vector Spaces.md": {
+    "created": "2026-03-08T20:33:45+01:00",
+    "updated": "2026-03-11T13:46:47+01:00"
+  },
+  "content/Mathematics/Linear Algebra/2. Linear Maps.md": {
+    "created": "2026-03-08T22:13:42+01:00",
+    "updated": "2026-03-11T13:46:47+01:00"
+  },
+  "content/Mathematics/Linear Algebra/3. Inner Product Spaces.md": {
+    "created": "2026-03-11T13:46:47+01:00",
+    "updated": "2026-03-11T13:46:47+01:00"
+  },
+  "content/Mathematics/Linear Algebra/4. Matrix Theory.md": {
+    "created": "2026-03-11T13:46:47+01:00",
+    "updated": "2026-03-11T13:46:47+01:00"
+  },
+  "content/Mathematics/Linear Algebra/5. Matrix Calculation Rules Cheatsheet.md": {
+    "created": "2026-04-21T17:00:25+02:00",
+    "updated": "2026-07-01T15:23:29+02:00"
+  },
+  "content/Mathematics/Linear Algebra/index.md": {
+    "created": "2026-03-08T22:13:42+01:00",
+    "updated": "2026-03-14T20:24:45+01:00"
+  },
+  "content/Mathematics/Logic.md": {
+    "created": "2026-03-03T02:47:05+01:00",
+    "updated": "2026-06-30T17:44:59+02:00"
+  },
+  "content/Mathematics/Nuggets/Combinatorics.md": {
+    "created": "2025-12-10T18:20:02+01:00",
+    "updated": "2025-12-10T21:15:31+01:00"
+  },
+  "content/Mathematics/Nuggets/Factorial Function.md": {
+    "created": "2025-12-10T18:20:02+01:00",
+    "updated": "2025-12-10T18:20:02+01:00"
+  },
+  "content/Mathematics/Nuggets/Probability Vector.md": {
+    "created": "2026-06-25T10:26:51+02:00",
+    "updated": "2026-07-02T18:54:29+02:00"
+  },
+  "content/Mathematics/Nuggets/Some Sequences and Series.md": {
+    "created": "2026-07-02T18:33:27+02:00",
+    "updated": "2026-07-02T18:49:56+02:00"
+  },
+  "content/Mathematics/Nuggets/Taylor Series.md": {
+    "created": "2025-11-13T21:01:52+01:00",
+    "updated": "2025-12-23T11:50:52+01:00"
+  },
+  "content/Mathematics/Nuggets/index.md": {
+    "created": "2026-03-14T20:25:59+01:00",
+    "updated": "2026-07-02T18:56:15+02:00"
+  },
+  "content/Mathematics/Probability/1. Fundamentals.md": {
+    "created": "2026-02-26T18:14:16+01:00",
+    "updated": "2026-04-18T17:27:40+02:00"
+  },
+  "content/Mathematics/Probability/2. Univariate Random Variables.md": {
+    "created": "2026-02-22T19:27:26+01:00",
+    "updated": "2026-04-18T17:27:40+02:00"
+  },
+  "content/Mathematics/Probability/3. Common Distributions.md": {
+    "created": "2026-02-26T18:14:16+01:00",
+    "updated": "2026-04-22T19:12:09+02:00"
+  },
+  "content/Mathematics/Probability/4. Multivariate Random Variables.md": {
+    "created": "2026-02-28T11:31:03+01:00",
+    "updated": "2026-07-05T15:01:04+02:00"
+  },
+  "content/Mathematics/Probability/5. Stochastic Processes.md": {
+    "created": "2026-02-18T13:21:55+01:00",
+    "updated": "2026-02-22T19:41:56+01:00"
+  },
+  "content/Mathematics/Probability/6. Limit Theorems.md": {
+    "created": "2026-02-28T11:31:03+01:00",
+    "updated": "2026-07-05T12:09:22+02:00"
+  },
+  "content/Mathematics/Set Theory.md": {
+    "created": "2025-11-04T21:21:49+01:00",
+    "updated": "2026-04-05T00:56:15+02:00"
+  },
+  "content/Mathematics/Statistics/1. Estimators.md": {
+    "created": "2026-04-21T19:01:51+02:00",
+    "updated": "2026-07-05T15:06:48+02:00"
+  },
+  "content/Mathematics/Statistics/2. Statistical Testing.md": {
+    "created": "2026-04-18T21:09:33+02:00",
+    "updated": "2026-04-22T19:36:37+02:00"
+  },
+  "content/Mathematics/Statistics/3. Simulation.md": {
+    "created": "2026-04-18T21:09:33+02:00",
+    "updated": "2026-07-04T13:22:11+02:00"
+  },
+  "content/Operations Research/Boolean Satisfiability.md": {
+    "created": "2026-04-05T00:03:53+02:00",
+    "updated": "2026-04-09T12:02:30+02:00"
+  },
+  "content/Operations Research/Constraint Solving.md": {
+    "created": "2026-03-21T23:13:00+01:00",
+    "updated": "2026-04-15T16:51:59+02:00"
+  },
+  "content/Operations Research/Evolutionary Algorithms.md": {
+    "created": "2026-06-20T14:06:40+02:00",
+    "updated": "2026-06-23T20:32:15+02:00"
+  },
+  "content/Operations Research/Integer Linear Optimization.md": {
+    "created": "2026-06-30T20:58:28+02:00",
+    "updated": "2026-06-30T20:58:28+02:00"
+  },
+  "content/Operations Research/Integer Propagators.md": {
+    "created": "2026-04-12T23:41:41+02:00",
+    "updated": "2026-04-12T23:41:41+02:00"
+  },
+  "content/Operations Research/Linear Optimisation.md": {
+    "created": "2026-06-13T18:19:34+02:00",
+    "updated": "2026-06-24T17:35:32+02:00"
+  },
+  "content/Operations Research/Mathematical Optimization.md": {
+    "created": "2026-04-06T10:44:32+02:00",
+    "updated": "2026-06-30T20:58:28+02:00"
+  },
+  "content/Operations Research/Non-Linear Optimization.md": {
+    "created": "2026-06-30T20:58:28+02:00",
+    "updated": "2026-07-04T13:22:11+02:00"
+  },
+  "content/Operations Research/index.md": {
+    "created": "2026-04-06T10:44:32+02:00",
+    "updated": "2026-06-30T20:58:28+02:00"
+  },
+  "content/Projects/Containerization.md": {
+    "created": "2026-05-28T17:35:36+02:00",
+    "updated": "2026-05-28T22:03:30+02:00"
+  },
+  "content/Projects/Correlation vs Causation.md": {
+    "created": "2026-04-23T20:23:39+02:00",
+    "updated": "2026-04-23T20:23:39+02:00"
+  },
+  "content/Projects/DP-Optimal Trading.md": {
+    "created": "2026-04-05T17:50:58+02:00",
+    "updated": "2026-05-28T17:35:36+02:00"
+  },
+  "content/Projects/Energy Management.md": {
+    "created": "2026-02-09T13:08:56+01:00",
+    "updated": "2026-03-22T03:34:28+01:00"
+  },
+  "content/Projects/Hide __pycache__.md": {
+    "created": "2026-05-18T14:06:42+02:00",
+    "updated": "2026-05-18T23:34:47+02:00"
+  },
+  "content/Projects/Master Thesis Application.md": {
+    "created": "2026-06-16T00:12:17+02:00",
+    "updated": "2026-06-16T12:11:45+02:00"
+  },
+  "content/Projects/Organizing Knowledge.md": {
+    "created": "2026-02-25T12:45:28+01:00",
+    "updated": "2026-03-15T01:38:11+01:00"
+  },
+  "content/Projects/REST APIs.md": {
+    "created": "2026-05-18T23:34:47+02:00",
+    "updated": "2026-05-28T17:35:36+02:00"
+  },
+  "content/Projects/Research Pipelines.md": {
+    "created": "2026-06-09T01:46:55+02:00",
+    "updated": "2026-06-13T10:47:32+02:00"
+  },
+  "content/Projects/Scripting.md": {
+    "created": "2026-04-10T16:28:20+02:00",
+    "updated": "2026-04-10T16:28:20+02:00"
+  },
+  "content/Projects/Sum of Squares of a Partition.md": {
+    "created": "2026-03-31T17:59:35+02:00",
+    "updated": "2026-04-05T00:03:53+02:00"
+  },
+  "content/Projects/Wordle.md": {
+    "created": "2026-03-22T03:34:28+01:00",
+    "updated": "2026-06-16T12:47:56+02:00"
+  },
+  "content/index.md": {
+    "created": "2025-12-23T00:08:03+01:00",
+    "updated": "2026-06-16T00:12:17+02:00"
+  }
+}

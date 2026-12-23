@@ -17,6 +17,12 @@ As it turns out, [[Organizing Knowledge]] is quite difficult. By thinking about 
 
 Many of these notes are unfinished or imperfect. They may contain TODOs, typos, or mistakes. That is what makes them notes. They are not intended as replacement for actual books, articles, or lectures.
 
+### Dates
+
+Every note shows when it was created and last updated. Both dates come from commit history. The notes have been in a [public repository](https://github.com/rbmr/notes) since 7 July 2026. Before that, the site was published from a private repository, so earlier dates come from there.
+
+**Created** is the first commit of a note, followed through renames and moves. **Updated** is the last commit that changed its text, so moving or retagging a note does not count. A note that was split off or rewritten from scratch may start over with a new creation date.
+
 ### Index
 
 - [[Mathematics]]

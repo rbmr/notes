@@ -7,8 +7,6 @@ cssclasses:
   - essay
 ---
 
-<p class="essay-byline">Robert Mertens, December 2026</p>
-
 AI models can now find security holes in software faster than anyone can fix them. In the first months of Anthropic's [Project Glasswing](https://www.anthropic.com/research/glasswing-initial-update), one model and about fifty partner organisations found more than ten thousand serious vulnerabilities in widely used software. By October 2026, open-source maintainers had [fixed 516 of the 6,157](https://www.softwareimprovementgroup.com/blog/mythos-project-glasswing-security/) that were reported to them. European bank supervisors [responded](https://www.bankingsupervision.europa.eu/press/letterstobanks/shared/pdf/2026/ssm.2026_letter_on_AI_enabled_cybersecurity_threats.en.pdf) by asking banks, first of all, to patch faster.
 
 I think patching faster is the wrong answer. Two things are happening at the same time. Mistakes in software are getting more expensive, because attackers can now find them at machine speed. And writing programs, and proofs about programs, is getting much cheaper, because AI can do most of the work. Put those together and they point at one thing: formal verification. Prove, don't patch.
