@@ -221,8 +221,9 @@ plugins:
         Tags: /tags/
         GitHub: https://github.com/rbmr/notes
         "License: CC BY 4.0": https://creativecommons.org/licenses/by/4.0/
+  # Replaced by a base in content/index.md and content/Recent Notes.md.
   - source: "@quartz-community/recent-notes"
-    enabled: true
+    enabled: false
   - source: "@quartz-community/spacer"
     enabled: true
     options: {}
